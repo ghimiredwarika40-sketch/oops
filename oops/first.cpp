@@ -1,39 +1,40 @@
-#include <iostream>
-#include <string>
+#include<iostream>
+#include<string>
 using namespace std;
-class Teacher
+class student
 {
-    private:
-    int salary;
     public:
-    string name; // properties or attributes
-    string department; // properties or attributes
-    void changeDepartment(string newDepartment)// methods or member functions
+    int age;
+    string name;
+    int cls;
+    student()
     {
-        department = newDepartment;
+        cout << "\nHey i am constructor no parametrization";
     }
-    void setSalary(int s)// methods or member functions
+    student(int age, string name,int cls)
     {
-        salary = s;
-    }
-    int getSalary()// methods or member functions
-    {
-        return salary;
-    }
-    Teacher (string n, string d)
-    {
-        name = n;
-        department =d; 
-        cout << "HELLO I AM CONSTRUCTOR WHICH IS CALLED\n";
+        this->age = age;
+        this->name = name;
+        this->cls = cls;
+        cout << "\nParametrized constructor";
     }
     void printInfo()
     {
-        cout << name << "\n" << department;
+        cout << endl << age << endl << name << endl << cls;
+    }
+    student(student &object)
+    {
+        this->age = object.age;
+        this->name = object.name;
+        this->cls = object.cls;
+        cout << "\nCOPIED CONSTRUCTOR";
     }
 };
 int main()
 {
-    Teacher t1("Dwarika Singh Ghimire","ComputerScience");
-    t1.printInfo();
+    student s1(12,"DWARIKA SINGH GHIMRE",11);
+    s1.printInfo();
+    student s2(s1);
+    s2.printInfo();
     return 0;
 }
